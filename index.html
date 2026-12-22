@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYTEI - African youth tech puzzles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-shell">
+      <button class="brand" id="brandButton" aria-label="AYTEI home">
+        <img class="brand-mark" src="Img/AYTEI Africa Tech Empowerment Badge.png" alt="AYTEI">
+        <span class="brand-name">AYTEI</span>
+      </button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-link active" data-view="daily">Daily</button>
+        <button class="nav-link" data-view="challenges">Challenges</button>
+        <button class="nav-link" data-view="leaderboard">Leaderboard</button>
+        <button class="nav-link" data-view="make">Make</button>
+        <button class="nav-link sign-in" data-view="signin">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="dailyView">
+      <div class="eyebrow">TODAY'S PUZZLE · <span id="dateLabel"></span></div>
+      <h1>AYTEI Tech Empowerment</h1>
+      <img class="theme-logo" src="Img/AYTEI Africa Tech Empowerment Badge.png" alt="African Youth in Tech Empowerment Initiatives badge">
+      <p class="intro">Theme: African Youth in Tech. Find all 16 initiative words as fast as you can — everyone plays the<br class="desktop-break"> same puzzle today. <span id="playedCount">0 people</span> have played today.</p>
+
+      <div class="reward">🏅 <span>Explore digital skills, innovation and <strong>entrepreneurship</strong></span></div>
+      <div class="streak">� <span>Learn, innovate and empower — AYTEI opens the way to Africa's digital future.</span></div>
+
+      <div class="game-card">
+        <div class="game-meta">
+          <div class="timer">⏱ <span id="timer">0:00</span></div>
+          <div class="found">Found <span id="foundCount">0/16</span></div>
+        </div>
+        <div class="game-layout">
+          <div class="grid-wrap">
+            <div class="letter-grid" id="letterGrid" aria-label="Word search grid"></div>
+          </div>
+          <div class="word-panel" id="wordPanel"></div>
+        </div>
+        <p class="hint">Drag across the letters to find words — your timer starts on your first move.</p>
+      </div>
+
+      <div class="hero-actions">
+        <button class="action-button" id="leaderboardButton">🏆 Today's leaderboard</button>
+        <button class="action-button" id="challengesButton">Browse challenges</button>
+      </div>
+
+      <section class="how-section">
+        <h2>How challenges work</h2>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">Step 01</span>
+            <h3>Pick a puzzle &amp; create a challenge</h3>
+            <p>You get a short code and a share link to drop in any WhatsApp group.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">Step 02</span>
+            <h3>Friends join with the code</h3>
+            <p>No sign-up to play. Everyone gets the same words on a shuffled grid.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">Step 03</span>
+            <h3>Fastest &amp; cleanest tops the board</h3>
+            <p>Scored on speed and accuracy. Defend your spot, or lose it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="numbers-section">
+        <h2>AYTEI by the numbers</h2>
+        <div class="stats">
+          <div><strong>380</strong><span>Players</span></div>
+          <div><strong>1,159</strong><span>Games played</span></div>
+          <div><strong>45</strong><span>Tech scholarships</span></div>
+          <div><strong>325</strong><span>Challenges created</span></div>
+        </div>
+        <div class="ticker"><span>🔥 Most-played: Social Media Finder Challenge (247 plays)</span><span>🎯 Next milestone: 5,000 games played — 3,841 to go</span></div>
+      </section>
+    </section>
+
+    <section class="side-view" id="sideView" hidden>
+      <button class="back-button" id="backButton">← Back</button>
+      <div id="sideContent"></div>
+    </section>
+  </main>
+
+  <footer>Pan-African · AYTEI · learn, innovate, empower</footer>
+
+  <dialog id="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+  </dialog>
+
+  <dialog id="usernameModal">
+    <div class="username-form-wrap">
+      <img src="Img/AYTEI Africa Tech Empowerment Badge.png" alt="AYTEI" class="username-logo">
+      <p class="username-eyebrow">African Youth in Tech</p>
+      <h2>What should we call you?</h2>
+      <p>Enter your username to start today's puzzle.</p>
+      <form id="usernameForm">
+        <label for="usernameInput">Username</label>
+        <input id="usernameInput" name="username" type="text" minlength="2" maxlength="24" autocomplete="nickname" required placeholder="e.g. AdaTech">
+        <button type="submit">Start puzzle</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
